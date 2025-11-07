@@ -1,0 +1,9 @@
+.buscar-container {
+  max-width: 800px;
+  margin: 1.5rem auto;
+}
+.form-inline {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}

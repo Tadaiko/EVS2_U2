@@ -1,0 +1,44 @@
+<div class="buscar-container">
+  <h3>Buscar estudiante por RUT</h3>
+
+  <form (ngSubmit)="buscarPorRut()" class="form-inline">
+    <input
+      type="text"
+      class="form-control"
+      [formControl]="rutControl"
+      placeholder="Ej: 12.345.678-9"
+      aria-label="RUT"
+    />
+    <button class="btn btn-primary ms-2" type="submit" [disabled]="rutControl.invalid || loading">
+      {{ loading ? 'Buscando...' : 'Buscar' }}
+    </button>
+    <button class="btn btn-outline-secondary ms-2" type="button" (click)="clear()">Limpiar</button>
+  </form>
+
+  <div *ngIf="mensaje" class="alert alert-info mt-3">{{ mensaje }}</div>
+
+  <table *ngIf="resultados.length > 0" class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>RUT</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let est of resultados">
+        <td>{{ est._id }}</td>
+        <td>{{ est.nombre }}</td>
+        <td>{{ est.apellido }}</td>
+        <td>{{ est.rut }}</td>
+        <td>{{ est.correo }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="onDeleteByRut(est.rut)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

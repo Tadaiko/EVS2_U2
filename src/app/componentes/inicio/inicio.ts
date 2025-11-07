@@ -1,30 +1,22 @@
 import { Component } from '@angular/core';
-import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
+  standalone: true,
   selector: 'app-inicio',
-  imports: [ReactiveFormsModule, CommonModule],
-  templateUrl: './inicio.html',
-  styleUrl: './inicio.css'
+  imports: [CommonModule, RouterModule],
+  template: `
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+      <div class="card p-4" style="max-width:720px; width:100%;">
+        <h1 class="card-title text-center mb-4">Bienvenido al sistema de registro de bicicletas del CFT</h1>
+        <div class="d-flex justify-content-center gap-3">
+          <a class="btn btn-primary" routerLink="/bicicleta/registrar">Registrar Bicicleta</a>
+          <a class="btn btn-outline-primary" routerLink="/bicicleta/listar">Listar Bicicletas</a>
+        </div>
+      </div>
+    </div>
+  `
 })
-export class Inicio {
-  //Definimos el formulario reactivo
-  usuarioForm = new FormGroup({
-    nombre: new FormControl('', Validators.required),
-    correo: new FormControl('', [Validators.required, Validators.email])
-  });
-
-
-  enviar() {
-    if (this.usuarioForm.valid) {
-      console.log('Datos enviados:', this.usuarioForm.value);
-      alert('Formulario enviado con éxito');
-    } else {
-      alert('Por favor, completa todos los campos correctamente');
-    }
-  }
-
-}
-
+export class InicioComponent {}
 
